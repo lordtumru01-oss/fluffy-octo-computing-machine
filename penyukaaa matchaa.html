@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>For My Matcha Loverss 🍵💚</title>
+
+<link rel="stylesheet" href="style.css">
+<style>body{
+
+margin:0;
+font-family:Arial;
+background:#dff7d9;
+overflow-x:hidden;
+text-align:center;
+
+}
+
+.hero{
+
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+
+}
+
+h1{
+
+font-size:40px;
+color:#2f6b2f;
+
+}
+
+button{
+
+padding:15px 30px;
+border:none;
+border-radius:40px;
+background:#79c66b;
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.1);
+
+}
+
+.hidden{
+
+display:none;
+
+}
+
+img{
+
+width:250px;
+border-radius:20px;
+margin:15px;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+
+}
+
+.gallery{
+
+padding:40px;
+
+}
+
+.gallery img{
+
+width:180px;
+
+}
+
+.letter{
+
+padding:40px;
+font-size:20px;
+line-height:35px;
+
+}
+
+.ending{
+
+padding:80px;
+
+}
+
+.heart{
+
+position:fixed;
+font-size:20px;
+animation:fall linear forwards;
+
+}
+
+@keyframes fall{
+
+0%{
+
+transform:translateY(-100px);
+
+}
+
+100%{
+
+transform:translateY(120vh);
+
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="musicc.mp3">
+</audio>
+
+<div class="hearts"></div>
+
+<section class="hero">
+
+<h1>🍵 Haiiii Arummm Sayanggg 💚</h1>
+
+<p>Klik tomboll dibawahh yaakkk...</p>
+
+<button id="start">
+Buka Surprise ✨
+</button>
+
+</section>
+
+<section class="hidden" id="love">
+
+<h2>Arummm Tauuu ndaaaa?</h2>
+
+<p id="typing"></p>
+
+<img src="https://i.pinimg.com/originals/b7/7f/0e/b77f0eb6294696b8b36dd5a9075f717e.gif" alt="harusnya disinii adaa gif lucuu">
+
+<div class="buttons">
+
+<button id="yes">
+Aku Sayang Kamu 💚
+</button>
+
+<button id="no">
+Engga 😒
+</button>
+
+</div>
+
+</section>
+
+<section class="hidden gallery">
+
+<img src="IMG_0009_20260627_124532.jpeg">
+<img src="IMG_0015_20260627_124648.jpg">
+<img src="IMG_0020_20260627_124758.jpeg">
+
+</section>
+
+<section class="hidden letter">
+
+<h2>💌 suratt bwattt arumm</h2>
+
+<p>
+
+Maaciiii yaa cudah hadir dii hidup mass. mass benerr² masii ndaa nyangkaa arumm bisaa jadii cewee nyaa mass xixixixixixii. yang hanya sebatass when yaa sekarangg jadi kenyataan wkwkwkwkwkk. Maaciii jugaaa cudah selalu sabarr yakkkk. Kalau nanti kita capekkk... jangann salingg ninggal yaakkk??? Masss maunyaa kita terus barenggg.
+Selamanya.🤍
+
+</p>
+
+</section>
+
+<section class="hidden ending">
+
+<h1>ILOVEYOU SAYANGG</h1>
+
+<p>Forever With You.</p>
+<p>btw maapp nyakk kalauu jelekk hehehehe</p>
+
+</section>
+
+<script src="script.js"></script>
+<script>const start=document.getElementById("start");
+const music=document.getElementById("music");
+const love=document.getElementById("love");
+
+start.onclick=()=>{
+
+music.play();
+
+love.style.display="block";
+
+start.parentElement.style.display="none";
+
+typing();
+
+}
+
+const text="mass bersyukurr bangett tauukk bisa kenal sama arummm. arumm tuhh lucuuuu, cantikkkkk, baikkkk, dan jadii alasann mass untukk bisaa hidup lebihh lamaa dimuka bumii. 💚";
+
+let i=0;
+
+function typing(){
+
+if(i<text.length){
+
+document.getElementById("typing").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typing,40);
+
+}
+
+}
+
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+
+yes.onclick=()=>{
+
+document.querySelector(".gallery").style.display="block";
+
+document.querySelector(".letter").style.display="block";
+
+document.querySelector(".ending").style.display="block";
+
+confetti();
+
+}
+
+no.onmouseover=()=>{
+
+no.style.position="absolute";
+
+no.style.left=Math.random()*80+"%";
+
+no.style.top=Math.random()*80+"%";
+
+}
+
+function heart(){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="💚";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.animationDuration=Math.random()*3+2+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+
+h.remove();
+
+},5000);
+
+}
+
+setInterval(heart,300);
+
+function confetti(){
+
+for(let i=0;i<150;i++){
+
+setTimeout(heart,i*30);
+
+}
+
+}</script>
+</body>
+</html>
